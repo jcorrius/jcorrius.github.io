@@ -19,8 +19,8 @@ This is a modernized personal resume website for Jesús Corrius, built with mode
 
 ### Key Dependencies
 
-- `bootstrap@^5.3.8` - UI framework with data-bs-* attributes
-- `vite@^8.1.3` - Modern build tool and dev server (bundles with Rolldown)
+- `bootstrap@^5.3.9` - UI framework with data-bs-* attributes
+- `vite@^8.4.5` - Modern build tool and dev server (bundles with Rolldown)
 - `typescript@^6.0.3` - Type safety and enhanced IntelliSense
 - `vitest@^5.0.0` - Fast unit testing framework
 - `@vitest/ui@^5.0.0` - Vitest UI (must match vitest version)
@@ -263,7 +263,8 @@ describe('Component Name', () => {
 
 - Dependabot automatically updates dependencies (weekly, npm + github-actions)
 - Related dependencies are grouped in Dependabot config (vitest+@vitest/ui, @typescript-eslint/*, jsdom+@types/jsdom, eslint+> @eslint/js+globals)
-- TypeScript 7 is not supported yet (breaks @typescript-eslint) — skip TS major bumps
+- **TypeScript is capped at `<6.1.0`** — the peer dependency range of `@typescript-eslint`. TS 7 (and a future 6.1) break `@typescript-eslint`. Enforced via `ignore` rules in `dependabot.yml`; remove them when `@typescript-eslint` publishes support for newer versions.
+- **Sass is capped at `<2`** — Sass 2 removes global color functions (`red()`, `green()`, ...) and Bootstrap 5.3.x SCSS fails to compile (`Undefined operation "red(#bd5d38) > 0"`). Enforced via `ignore` rules in `dependabot.yml`; remove them when Bootstrap ships Sass 2-compatible SCSS.
 - GitHub CodeQL scans for security vulnerabilities
 - Regular `npm audit` checks in CI/CD
 - Pin major versions, allow minor/patch updates
